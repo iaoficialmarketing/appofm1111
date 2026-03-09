@@ -33,6 +33,11 @@ type LegalPage = 'privacy' | 'terms' | 'legal' | 'cookies' | null;
 function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeLegalPage, setActiveLegalPage] = useState<LegalPage>(null);
+
+  const closeLegalPage = () => {
+    setActiveLegalPage(null);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -91,10 +96,10 @@ ${formData.name}`;
 
   return (
     <>
-      {activeLegalPage === 'privacy' && <PrivacyPolicy onClose={() => setActiveLegalPage(null)} />}
-      {activeLegalPage === 'terms' && <TermsConditions onClose={() => setActiveLegalPage(null)} />}
-      {activeLegalPage === 'legal' && <LegalNotice onClose={() => setActiveLegalPage(null)} />}
-      {activeLegalPage === 'cookies' && <CookiePolicy onClose={() => setActiveLegalPage(null)} />}
+      {activeLegalPage === 'privacy' && <PrivacyPolicy onClose={closeLegalPage} />}
+      {activeLegalPage === 'terms' && <TermsConditions onClose={closeLegalPage} />}
+      {activeLegalPage === 'legal' && <LegalNotice onClose={closeLegalPage} />}
+      {activeLegalPage === 'cookies' && <CookiePolicy onClose={closeLegalPage} />}
 
       <div className="min-h-screen bg-white">
       {/* Navigation */}
