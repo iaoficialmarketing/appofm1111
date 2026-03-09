@@ -5,14 +5,21 @@ interface CookiePolicyProps {
 }
 
 export default function CookiePolicy({ onClose }: CookiePolicyProps) {
+  const handleClose = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    onClose();
+  };
+
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-white">
+    <div className="fixed inset-0 z-[100] overflow-y-auto bg-white">
       <div className="min-h-screen">
         <div className="sticky top-0 bg-white border-b border-slate-200 z-10">
           <div className="max-w-4xl mx-auto px-6 py-4">
             <button
-              onClick={onClose}
-              className="flex items-center space-x-2 text-slate-600 hover:text-slate-900 transition-colors"
+              onClick={handleClose}
+              type="button"
+              className="flex items-center space-x-2 text-slate-600 hover:text-slate-900 transition-colors cursor-pointer"
             >
               <ArrowLeft className="w-5 h-5" />
               <span className="font-medium">Volver</span>
